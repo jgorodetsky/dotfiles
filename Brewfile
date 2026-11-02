@@ -1,10 +1,11 @@
 # the packages dott installs (its brew item). dott shows the comment after each one.
 # format per line:  brew|cask "name"   # short description
-# third-party formulae use their full name + trusted: true so homebrew 6+ will load them.
+# third-party formulae and casks use their full name + trusted: true so homebrew 6+ will load them.
 
 tap "hashicorp/tap"
 tap "jgorodetsky/ghh"
 tap "jgorodetsky/dott"
+tap "anomalyco/tap"
 
 # core-cli
 brew "gh"        # GitHub CLI
@@ -47,3 +48,4 @@ brew "jgorodetsky/dott/dott", trusted: true  # this setup's picker: every item, 
 # apps
 cask "ghostty"                                    # terminal
 cask "visual-studio-code", args: { adopt: true }  # editor (adopt an existing install)
+cask "anomalyco/tap/hex", trusted: true           # Hex: local voice dictation (hold a key, speak, it pastes)

@@ -22,7 +22,7 @@ install.sh                                   every day after
      clones this repo to ~/dotfiles                ▼
   4  dott asks once about the optional parts   refresh
      (AWS, kube, the macOS settings, the         the new commits, the items they touch and
-     ChessKing theme)                            the diff of every changed script
+     ChessKing theme, Hex dictation)             the diff of every changed script
         │                                          │ Pull? [Y/n]
         ▼                                          ▼
      fix everything                            git pull --ff-only, then the fix plan
@@ -59,7 +59,8 @@ Safe to re-run and safe to `git pull` over an existing setup.
 | `claude` | Installs Claude Code with the native installer only if `claude` isn't on your PATH. An existing install (native or Homebrew) is left alone. |
 | `aws` (optional) | Runs `awssetup`, which asks its own questions and writes only inside a marked block in `~/.aws/config`. See [AWS SSO](#aws-sso). |
 | `clipfmt` (each link rule is off until you turn it on in `dott clipfmt`) | The first rule you turn on builds `~/.local/bin/clipfmt` with `swiftc` (Xcode's command line tools), runs `clipfmt/test.sh`, and starts it at login (`~/Library/LaunchAgents/io.github.jgorodetsky.clipfmt.plist`). Each rule that is on is a line in `~/.config/clipfmt/enabled`. Turning the last one off stops clipfmt and removes the program and the agent; your rules stay. See [clipfmt](#clipfmt). |
-| `brew` | Installs the Brewfile's packages that are missing. Nothing is uninstalled or upgraded. Entries marked `trusted: true` are trusted first (Homebrew 6+ refuses third-party formulae until they are): only those exact formulae, not the whole tap. awscli, kubectl and helm are in the optional groups. |
+| `hex` (optional: dictation) | Starts Hex (local voice dictation, from [anomalyco/hex](https://github.com/anomalyco/hex); `brew` installs it) and turns on its own Launch at Login, with the `hex` command inside Hex.app. The first start asks for the microphone and Accessibility, which only you can allow, then downloads a speech model (about 730 MB). Hold Option, speak, let go: it pastes where you type. `dott hex` has `open Hex's window`. |
+| `brew` | Installs the Brewfile's packages that are missing. Nothing is uninstalled or upgraded. Entries marked `trusted: true` are trusted first (Homebrew 6+ refuses third-party formulae and apps until they are): only those exact entries, not the whole tap. awscli, kubectl, helm and hex are in the optional groups. |
 
 Every fix backs up what it changes to `~/.local/state/dott/backups`; `restore a backup` puts it back.
 To remove the shell layer, delete the `# >>> dotfiles >>>` block from `~/.zshrc` and `~/.zprofile`.
@@ -86,7 +87,7 @@ next `dott` shows them as `shell-sort` and sorts them the same way.
 - `dott` - what needs you, then every item and its state, then the tools. Enter on an item opens
   it: where it lives here and in the repo (a file opens in your editor), its parts, its fix, its
   entry in `dott.toml`, and turn off. Esc goes back one screen, ctrl-c quits
-- `optional parts` - turn AWS, kube, the macOS settings or the ChessKing theme on or off
+- `optional parts` - turn AWS, kube, the macOS settings, the ChessKing theme or Hex dictation on or off
 - `fix everything` - what drifted; your own things and the items that ask questions are left to you
 - `upgrade` - newer versions of what you installed. Your Brewfile packages come first. A new
   major version, or a minor bump of terraform or kubectl (where versions have to match your state

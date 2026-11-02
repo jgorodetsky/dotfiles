@@ -10,6 +10,7 @@ aws = "the AWS CLI and one SSO login for every account (awssetup)"
 kube = "kubectl and helm"
 macos = "macOS settings: key repeat, file extensions, screenshots folder, cmd+1 apps, ctrl+opt tiling"
 ghostty-theme = "the ChessKing theme and board in Ghostty (only when you have no theme of your own)"
+dictation = "Hex: local voice dictation, hold a key and speak; it asks for the microphone and Accessibility"
 
 [paths.ghostty-config]
 first_existing = ["~/Library/Application Support/com.mitchellh.ghostty/config", "${XDG_CONFIG_HOME:-~/.config}/ghostty/config"]
@@ -24,8 +25,8 @@ kind = "brew-bundle"
 section = "packages"
 desc = "the packages in the Brewfile"
 brewfile = "Brewfile"
-package_groups = { awscli = "aws", kubernetes-cli = "kube", helm = "kube" }
-outside_brew = { ghostty = "/Applications/Ghostty.app", visual-studio-code = "/Applications/Visual Studio Code.app" }
+package_groups = { awscli = "aws", kubernetes-cli = "kube", helm = "kube", hex = "dictation" }
+outside_brew = { ghostty = "/Applications/Ghostty.app", visual-studio-code = "/Applications/Visual Studio Code.app", hex = "/Applications/Hex.app" }
 
 [[item]]
 id = "shell-zprofile"
@@ -263,6 +264,25 @@ part = true
 tier = "danger"
 run = ["bash", "{{repo}}/clipfmt/clipfmt.sh", "remove", "{{part}}"]
 plan = ["bash", "{{repo}}/clipfmt/clipfmt.sh", "plan-remove", "{{part}}"]
+
+# Hex (hex/): local voice dictation (github.com/anomalyco/hex). the brew item installs it when this
+# Mac turns on the dictation group; this item starts it and turns on its own Launch at Login.
+[[item]]
+id = "hex"
+kind = "script"
+section = "macos"
+desc = "Hex runs and opens at login: hold a key, speak, it pastes"
+group = "dictation"
+when = { os = "darwin" }
+check = ["bash", "{{repo}}/hex/hex.sh", "--check"]
+plan = ["bash", "{{repo}}/hex/hex.sh", "--plan"]
+apply = ["bash", "{{repo}}/hex/hex.sh", "apply"]
+
+[[item.action]]
+name = "open Hex's window"
+desc = "its settings, its shortcut and the permissions it waits for"
+tier = "look"
+run = ["bash", "{{repo}}/hex/hex.sh", "window"]
 
 [aliases]
 repo_file = "shell/.zshrc"
