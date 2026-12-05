@@ -351,3 +351,12 @@ desc = "the skills; fix skills installs them"
 name = "dott"
 file = "dott.toml"
 desc = "this list of items"
+
+# added with dott
+[[item]]
+id = "rex"
+kind = "link"
+section = "files"
+desc = "~/.config/rex/init.lua"
+link = "~/.config/rex/init.lua"
+to = "rex/init.lua"
