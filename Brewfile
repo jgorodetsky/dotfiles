@@ -49,3 +49,4 @@ brew "jgorodetsky/dott/dott", trusted: true  # this setup's picker: every item, 
 cask "ghostty"                                    # terminal
 cask "visual-studio-code", args: { adopt: true }  # editor (adopt an existing install)
 cask "anomalyco/tap/hex", trusted: true           # Hex: local voice dictation (hold a key, speak, it pastes)
+cask "rex-app"  # Terminal multiplexer with persistent sessions
