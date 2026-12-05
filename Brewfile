@@ -44,6 +44,7 @@ brew "node"             # runs the language servers neovim installs (pyright, ba
 # tools
 brew "jgorodetsky/ghh/ghh", trusted: true  # git + GitHub workflow (your tap)
 brew "jgorodetsky/dott/dott", trusted: true  # this setup's picker: every item, its state, the fixes
+cask "antigravity"  # Agent orchestration platform
 
 # apps
 cask "ghostty"                                    # terminal
