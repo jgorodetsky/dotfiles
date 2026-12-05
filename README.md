@@ -333,6 +333,7 @@ installs them the same way, marked local.
 | `deepen` | Rewrites a request into the version a top professional would ask for, then stops |
 | `icm-architect` | Designs a process or body of knowledge as an ICM workspace, folder structure as agent architecture (MIT, by Jake Van Clief) |
 | `asd-ste100` | Rewrites text an agent reads (rules files, skills, tool descriptions, error messages) into Simplified Technical English, with a linter for the structural rules (MIT, from danyuchn/asd-ste100-skill) |
+| `socratic-tutor` | Tutors you to mastery when you ask to be taught or drilled: a short diagnostic, a skill map with levels 0-5, questions instead of lectures, spaced review and a final test (MIT, from janestreet/agent_skills) |
 
 In Claude Code, run `/<skill> [what you want]`, e.g. `/interactive-diagram our ingest pipeline`.
 With nothing after it, the skill works from the current conversation. Other harnesses pick a
